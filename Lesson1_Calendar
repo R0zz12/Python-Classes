@@ -1,0 +1,56 @@
+import tkinter as tk
+import calendar
+
+# Create Window #
+
+window = tk.Tk()
+window.title("Calendar")
+window.geometry("350x300")
+window.config(bg="Gray")
+
+# Heading #
+
+heading = tk.Label(window, text="Calendar", font=("Comic Sans", 30, "bold"), bg="Green", fg="White")
+heading.pack(pady=10)
+
+# Label For Entering Year #
+
+year_label = tk.Label(window, text="Enter Year:", font=("Comic Sans", 15, "bold"), bg="Green", fg="White")
+year_label.pack()
+
+# Entry Box #
+
+year_entry = tk.Entry(window, font=("Comic Sans", 15, "bold"), bg="Green", fg="White")
+year_entry.pack(pady=10)
+
+# Functions #
+
+def show_calendar():
+    year = int(year_entry.get())
+    result = calendar.calendar(year)
+
+    window2 = tk.Toplevel(window)
+    window2.title("Calendar")
+    window2.geometry("350x300")
+    calendar_label = tk.Label(window2, text=result,  bg="Black", fg="White", justify="left")
+    calendar_label.pack(pady=10)
+      
+
+
+
+
+
+# Buttons #
+
+show_button = tk.Button(window, text="Show Calendar",font=("Comic Sans", 15, "bold"), bg="Green", fg="White", command=lambda: show_calendar())
+show_button.pack(pady=10)
+
+exit_button = tk.Button(window, text="Exit", font=("Comic Sans", 15, "bold"), bg="Green", fg="White", command=window.destroy)
+exit_button.pack(pady=10)
+
+
+
+
+
+
+window.mainloop()
